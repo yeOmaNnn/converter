@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Результат конвертации{% endblock %}
+
+{% block content %}
+<div class="result-container">
+    {% if error %}
+    <div class="error-message">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h2>Ошибка</h2>
+        <p>{{ error }}</p>
+        <a href="{{ url_for('index') }}" class="back-btn"><i class="fas fa-arrow-left"></i>Назад</a>
+    </div>
+
+    {% else %}
+    <div class="success-message">
+        <i class="fas fa-check-circle"></i>
+        <h2>Конвертация завершена</h2>
+        <div class="conversion-result">
+            <div class="original-amount">
+                {{ "%.2f"|format(amount) }} {{ from_currency }} =
+            </div>
+            <div class="converted-amount">
+                {{ "%.2f"|format(converted) }} {{ to_currency }} =
+            </div>
+        </div>
+        <div class="rate-info">
+            <p>Курс: <strong> 1 {{ from_currency }} = {{ "%.4f"|format(rate) }} {{ to_currency }}</strong></p>
+            <p>Обратный курс: <strong> 1 {{ to_currency }} = {{ "%.4f"|format(inverse_rate) }} {{ from_currency }}</strong></p>
+            <p class="timestamp"><i class="far fa-clock"></i>Курс актуален на: {{ timestamp }}</p>
+        </div>
+
+        <div class="action-buttons">
+            <a href="{{ url_for('index') }}" class="btn"><i class="fas fa-redo"></i>Новая конверсия</a>
+            <button onclick="window.print()" class="btn"><i class="fas fa-print"></i> Распечатать </button>
+            <button onclick="copyToClipboard()" class="btn"><i class="fas fa-copy"></i> Копировать результат </button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function copyToClipboard() {
+    const copyText = document.getElementById("copyText").textContent.trim();
+    navigator.clipboard.writeText(copyText).then(() => {
+        alert('Результат скопирован в буфер обмена!');
+    });
+}
+</script>
+{% endblock %}

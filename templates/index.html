@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Конвертер валют - Главная{% endblock %}
+
+{% block content %}
+<div class="converter-container">
+    <h1><i class="fas fa-calculator"></i> Конвертер валют</h1>
+    <form method="POST" action="{{ url_for('convert') }}" class="converter-form">
+        <div class="input-group">
+            <div class="amount-input">
+                <label for="amount"><i class="fas fa-money-bill-wave"></i> Сумма:</label>
+                <input type="number" id="amount" name="amount" value="100" min="0.01" max="1000000"
+                step="0.01" required>
+            </div>
+
+            <div class="currency-selectors">
+                <div class="currency-from">
+                    <label for="from_currency"><i class="fas fa-arrow-right"></i> Из:</label>
+                    <select id="from_currency" name="from_currency" required>
+                        {% for currency in currencies %}
+                            <option value="{{ currency }}"
+                                {% if currency == default_from %}selected{% endif %}>
+                            {{ currency }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="button" id="swap-currencies" class="swap-btn" title="Поменять валюты местами">
+                    <i class="fas fa-exchange-alt"></i></button>
+
+                <div class="currency-to">
+                    <label for="to_currency"><i class="fas fa-arrow-left"></i> B:</label>
+                    <select id="to_currency" name="to_currency" required>
+                        {% for currency in currencies %}
+                            <option value="{{ currency }}"
+                                {% if currency == default_to %}selected{% endif %}>
+                            {{ currency }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-amounts">
+            <span>Быстрая сумма:</span>
+            <button type="button" class="quick-amount" data-amount="10">10</button>
+            <button type="button" class="quick-amount" data-amount="50">50</button>
+            <button type="button" class="quick-amount" data-amount="100">100</button>
+            <button type="button" class="quick-amount" data-amount="500">500</button>
+            <button type="button" class="quick-amount" data-amount="1000">1000</button>
+        </div>
+
+        <button type="submit" class="convert-btn">
+            <i class="fas fa-sync-alt"></i> Конвертировать</button>
+    </form>
+
+    {% if rates_data.success %}
+    <div class="exchange-info">
+        <p><i class="fas fa-info-circle"></i> Курс обновлен: {{ rates_data.timestamp }} </p>
+        <p>Базовая валюта: <strong>{{ rates_data.base }}</strong></p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Конвертер валют{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container">
+        <a href="{{ url_for('index') }}" class="logo">
+            <i class="fas fa-exchange-alt"></i>Конвертер валют
+        </a>
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}"><i class="fas fa-home"></i>Главная</a>
+            <a href="{{ url_for('currencies_list') }}"><i class="fas fa-coins"></i> Валюты</a>
+<!--            <a href="{{ url_for('history') }}"><i class="fas fa-history"></i> История</a>-->
+            <a href="/api/rates?base=USD" target="_blank"><i class="fas fa-code"></i> API </a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    {% with message = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container">
+        <p>Курсы валют обновляются из источника exchange.com</p>
+        <p class="small">Конвертер валют. Все курсы указаны для информационных целей</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
